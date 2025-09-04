@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top End AI - Simple AI Solutions for Darwin Businesses</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #004d40; /* Dark Teal */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-top: 40px;
+        }
+        h2 {
+            font-size: 2.2em;
+            border-bottom: 2px solid #004d40;
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        h3 {
+            font-size: 1.8em;
+            color: #00796b; /* Medium Teal */
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        a {
+            color: #00796b;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1500x500/004d40/ffffff?text=Darwin+Sunset+AI') no-repeat center center/cover; /* Placeholder for Darwin image */
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        header .tagline {
+            font-size: 1.3em;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #ffb300; /* Amber */
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #ffa000;
+            text-decoration: none;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #004d40; /* Dark Teal */
+            color: #fff;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 20px;
+        }
+        nav ul li a {
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: #ffb300; /* Amber */
+            text-decoration: none;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #fff;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .section-alt {
+            background-color: #e0f2f1; /* Light Teal */
+        }
+        .center-text {
+            text-align: center;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service-card {
+            background-color: #fcfcfc;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .service-card i {
+            font-size: 3em;
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+
+        /* Quiz Section */
+        #ai-readiness-quiz {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        .quiz-question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .quiz-question:last-child {
+            border-bottom: none;
+        }
+        .quiz-question label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #004d40;
+        }
+        .quiz-question input[type="radio"] {
+            margin-right: 8px;
+            transform: scale(1.1);
+        }
+        .quiz-question span {
+            font-size: 0.95em;
+        }
+        #quiz-result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #00796b;
+            border-radius: 8px;
+            background-color: #e0f2f1;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: none; /* Hidden by default */
+            text-align: center;
+            color: #004d40;
+        }
+        .quiz-submit-btn {
+            display: block;
+            margin: 30px auto 0;
+            background-color: #ffb300;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .quiz-submit-btn:hover {
+            background-color: #ffa000;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background-color: #fcfcfc;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-top: 30px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .testimonial-card .author {
+            font-weight: bold;
+            color: #004d40;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #fcfcfc;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #004d40;
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .contact-form button {
+            width: 100%;
+            background-color: #00796b;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .contact-form button:hover {
+            background-color: #005a52;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #004d40;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-radius: 0 0 8px 8px;
+        }
+        footer p {
+            margin: 0;
+        }
+        footer a {
+            color: #ffb300;
+        }
+
+        /* Font Awesome Icons (replace with actual CDN link if going online, or embed SVG) */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#value">Why AI?</a></li>
+                <li><a href="#quiz">AI Readiness Quiz</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="container">
+            <h1>Top End AI</h1>
+            <p class="tagline">Simplifying AI to Grow Your Darwin Business</p>
+            <a href="#contact" class="btn">Get Your Free Consultation</a>
+        </div>
+    </header>
+
+    <section id="about" class="container">
+        <h2 class="center-text">About Top End AI</h2>
+        <p>At Top End AI, we believe that smart technology shouldn't be complicated or just for big companies. Based right here in Darwin, we specialize in helping local small and medium businesses like yours discover the practical benefits of Artificial Intelligence.</p>
+        <p>We translate complex AI concepts into simple, actionable solutions that save you time, cut costs, and improve your customer service. We understand the unique challenges and opportunities of the Darwin market, and our goal is to help your business thrive in the digital age.</p>
+        <div class="center-text">
+            <img src="https://via.placeholder.com/400x250/00796b/ffffff?text=Local+Darwin+Team" alt="Our Local Team" style="max-width: 100%; height: auto; border-radius: 8px; margin-top: 20px;">
+        </div>
+    </section>
+
+    <section id="services" class="container section-alt">
+        <h2 class="center-text">Our Simple AI Solutions</h2>
+        <p class="center-text">We focus on practical, easy-to-implement AI tools that deliver real results for businesses like yours.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-comments"></i>
+                <h3>Smarter Customer Chat</h3>
+                <p>Imagine your website or social media answering common customer questions instantly, 24/7. Our AI chatbots handle routine queries, free up your staff, and keep customers happy, even after hours.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-robot"></i>
+                <h3>Automate Tedious Tasks</h3>
+                <p>Tired of repetitive data entry or scheduling? AI can take over those time-consuming tasks, allowing your team to focus on what truly matters – serving your customers and growing your business.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Understand Your Business Better</h3>
+                <p>Unlock hidden insights from your sales data, customer feedback, or operational records. We use AI to analyze your information, helping you make smarter decisions and spot new opportunities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="value" class="container">
+        <h2 class="center-text">Why Your Darwin Business Needs AI</h2>
+        <p class="center-text">AI isn't about replacing people; it's about making your business more efficient, competitive, and profitable. Here's how:</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Save Money</h3>
+                <p>Reduce operational costs by automating tasks, optimizing processes, and making better-informed decisions.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-stopwatch"></i>
+                <h3>Save Time</h3>
+                <p>Free up your staff from repetitive tasks, giving them more time for customer engagement and strategic work.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-users"></i>
+                <h3>Better Customer Service</h3>
+                <p>Offer faster, more consistent support to your customers, improving satisfaction and loyalty.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Smarter Decisions</h3>
+                <p>Gain valuable insights from your data to identify trends, predict outcomes, and seize new growth opportunities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="container section-alt">
+        <h2 class="center-text">Is Your Business Ready for AI? Take Our Quick Quiz!</h2>
+        <p class="center-text">Find out if AI could make a big difference for your business. It only takes a minute!</p>
+
+        <div id="ai-readiness-quiz">
+            <form id="quizForm">
+                <div class="quiz-question">
+                    <label>1. Do your staff spend a lot of time answering the same customer questions repeatedly?</label>
+                    <input type="radio" name="q1" value="yes" id="q1_yes"> <label for="q1_yes">Yes</label><br>
+                    <input type="radio" name="q1" value="no" id="q1_no"> <label for="q1_no">No</label>
+                </div>
+
+                <div class="quiz-question">
+                    <label>2. Are there repetitive, manual tasks in your business that take up valuable employee time (e.g., data entry, scheduling)?</label>
+                    <input type="radio" name="q2" value="yes" id="q2_yes"> <label for="q2_yes">Yes</label><br>
+                    <input type="radio" name="q2" value="no" id="q2_no"> <label for="q2_no">No</label>
+                </div>
+
+                <div class="quiz-question">
+                    <label>3. Do you want to understand your customer data or sales trends better, but find it overwhelming?</label>
+                    <input type="radio" name="q3" value="yes" id="q3_yes"> <label for="q3_yes">Yes</label><br>
+                    <input type="radio" name="q3" value="no" id="q3_no"> <label for="q3_no">No</label>
+                </div>
+
+                <div class="quiz-question">
+                    <label>4. Are you looking for ways to reduce operational costs or improve efficiency without hiring more staff?</label>
+                    <input type="radio" name="q4" value="yes" id="q4_yes"> <label for="q4_yes">Yes</label><br>
+                    <input type="radio" name="q4" value="no" id="q4_no"> <label for="q4_no">No</label>
+                </div>
+
+                <div class="quiz-question">
+                    <label>5. Do you struggle to provide 24/7 customer support or quick responses outside business hours?</label>
+                    <input type="radio" name="q5" value="yes" id="q5_yes"> <label for="q5_yes">Yes</label><br>
+                    <input type="radio" name="q5" value="no" id="q5_no"> <label for="q5_no">No</label>
+                </div>
+
+                <button type="button" class="quiz-submit-btn" onclick="calculateQuizResult()">See Your Results</button>
+            </form>
+            <div id="quiz-result"></div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="container">
+        <h2 class="center-text">What Our Darwin Clients Say</h2>
+        <div class="testimonial-card">
+            <p>"Top End AI helped us set up a simple chatbot for our tour bookings. It's freed up so much time for our team and customers love getting instant answers, even at midnight!"</p>
+            <p class="author">- Jane D., Darwin Tours</p>
+        </div>
+    </section>
+
+    <section id="contact" class="container section-alt">
+        <h2 class="center-text">Ready to Grow Your Business with AI?</h2>
+        <p class="center-text">Let's chat about how AI can specifically benefit your Darwin business. No jargon, just practical solutions.</p>
+        <div class="contact-form">
+            <form action="submit_form.php" method="POST"> <!-- Replace with a real form handler if deploying -->
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="business">Business Name:</label>
+                <input type="text" id="business" name="business" required>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone Number (Optional):</label>
+                <input type="text" id="phone" name="phone">
+
+                <label for="message">How can we help your business?</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+
+                <button type="submit">Send Us a Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Top End AI. All rights reserved. | <a href="#privacy">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        function calculateQuizResult() {
+            const form = document.getElementById('quizForm');
+            const resultDiv = document.getElementById('quiz-result');
+            let score = 0;
+            let totalQuestions = 0;
+
+            const questions = ['q1', 'q2', 'q3', 'q4', 'q5'];
+
+            questions.forEach(qName => {
+                const selectedOption = form.elements[qName].value;
+                if (selectedOption === 'yes') {
+                    score++;
+                }
+                totalQuestions++;
+            });
+
+            let message = "";
+            if (score >= 4) {
+                message = "<h3>Great Potential for AI!</h3><p>Your business shows strong signs that AI could bring significant benefits in saving time, cutting costs, and improving customer service. Let's explore how!</p>";
+            } else if (score >= 2) {
+                message = "<h3>Good Opportunities for AI!</h3><p>There are definitely areas where AI could help your business. A few targeted solutions could make a real difference. We'd love to chat more.</p>";
+            } else {
+                message = "<h3>AI Could Still Help!</h3><p>Even with fewer 'yes' answers, there are often simple AI tools that can boost efficiency. Contact us for a no-obligation chat to see where AI fits.</p>";
+            }
+
+            resultDiv.innerHTML = message + '<p style="margin-top:20px;"><a href="#contact" class="btn" style="background-color:#00796b; padding: 10px 20px;">Book a Free Chat</a></p>';
+            resultDiv.style.display = 'block'; // Show the result
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' }); // Scroll to the result
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
